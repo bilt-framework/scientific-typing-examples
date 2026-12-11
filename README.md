@@ -9,6 +9,7 @@ Some small examples of things we'd like to be able to express with Python's type
 - [Scalar/tensor polymorphism](examples/scalar_tensor): pointwise lifting and preserving scalar inference.
 - [Numeric types](examples/numeric_types): integer/float assignability and exact representations.
 - [Tagged dimensions](examples/tagged_dimensions): distinguish physically equivalent but semantically different quantities.
+- [Combined example](examples/combined): propagate dimensions, tags and named domains together.
 
 Each folder is self-contained and has a small runtime example and typing examples. We deliberately include some expressions that should be rejected by a type checker, and some that we'd like to be inferred more precisely.
 
