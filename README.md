@@ -15,7 +15,9 @@ Each folder is self-contained and has a small runtime example and typing example
 
 ## What works already?
 
-Pyrefly 1.5.3 can already do signed integer arithmetic for physical dimensions, including products, division and integer powers. The remaining gaps are mostly named-domain operations, tagged-factor arithmetic and expressing how these compose.
+Pyrefly 1.5.3 can already do signed integer arithmetic for physical dimensions, including products, division and integer powers. The remaining gaps are interpreting existing runtime metadata statically, named-domain operations, tagged-factor arithmetic and expressing how these compose.
+
+For Bilt, we'd like to retain `Annotated[Quantity, LENGTH / TIME]` and runtime dimension/domain objects, without generated types or stubs. The handwritten experimental stubs here are just small tests of the checker.
 
 See [results.md](results.md) for the observed behaviour and the cases we'd like to support.
 
