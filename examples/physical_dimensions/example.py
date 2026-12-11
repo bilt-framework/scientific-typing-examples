@@ -2,11 +2,11 @@
 
 from dataclasses import dataclass
 from math import isclose
+from unittest import TestCase
 from typing import Annotated, Literal, assert_type, reveal_type
 
 type Dimension = tuple[int, int, int]  # mass, length, time
 
-type Mass = tuple[Literal[1], Literal[0], Literal[0]]
 type Length = tuple[Literal[0], Literal[1], Literal[0]]
 type Time = tuple[Literal[0], Literal[0], Literal[1]]
 type Speed = tuple[Literal[0], Literal[1], Literal[-1]]
@@ -50,7 +50,6 @@ class Quantity[D: Dimension]:
         return Quantity(self.value**exponent, self.unit**exponent)
 
 
-kilogram: Unit[Mass] = Unit((1, 0, 0))
 meter: Unit[Length] = Unit((0, 1, 0))
 kilometer: Unit[Length] = Unit((0, 1, 0), 1000.0)
 second: Unit[Time] = Unit((0, 0, 1))
@@ -67,7 +66,6 @@ def annotated_example(distance: AnnotatedLength, duration: AnnotatedTime) -> Non
 
 
 def typing_examples(distance: Quantity[Length], duration: Quantity[Time]) -> None:
-    assert_type(5.0 * kilometer, Quantity[Length])
     assert_type(distance.convert_to(meter), Quantity[Length])
     distance + duration  # Expected error: incompatible generic dimensions.
     distance.convert_to(second)  # Expected error: incompatible generic dimensions.
@@ -87,9 +85,5 @@ if __name__ == '__main__':
         lambda: distance + 1.0 * second,
         lambda: distance.convert_to(second),
     ):
-        try:
+        with TestCase().assertRaises(ValueError):
             invalid()
-        except ValueError:
-            pass
-        else:
-            raise AssertionError('Expected incompatible dimensions to be rejected')

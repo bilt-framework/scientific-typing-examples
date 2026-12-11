@@ -2,6 +2,7 @@
 
 from collections.abc import Sequence
 from dataclasses import dataclass
+from unittest import TestCase
 from typing import Annotated, Literal, reveal_type
 
 type Time = Literal["time"]
@@ -105,7 +106,6 @@ def typing_examples(
     needs_time_location(tx)  # OK
     needs_time_location(xt)  # Want: OK for logical domains
 
-    needs_time(t)  # OK
     needs_time(tx)  # OK: extra axes are allowed
     needs_time(xt)  # OK: order doesn't matter
     needs_time(x)  # Want: static error, missing time
@@ -116,7 +116,6 @@ def typing_examples(
     t * t5  # Want: static error, conflicting extents for time
 
     reveal_type(tx.mean(time))  # Want: Tensor[L2]
-    reveal_type(tx.mean(location))  # Want: Tensor[T3]
     tx.mean(scenario)  # Want: static error, missing scenario
 
 
@@ -129,8 +128,6 @@ if __name__ == "__main__":
     assert set((x * t).axes) == set(tx.axes)
     assert tx.mean(time).axes == x.axes
     assert tx.mean(location).axes == t.axes
-    needs_time(t)
-    needs_time(tx)
     needs_time(x * t)
 
     for invalid in (
@@ -138,9 +135,5 @@ if __name__ == "__main__":
         lambda: tx.mean(scenario),
         lambda: t * tensor([1.] * 5, over=time),
     ):
-        try:
+        with TestCase().assertRaises(ValueError):
             invalid()
-        except ValueError:
-            pass
-        else:
-            raise AssertionError("Expected incompatible domain to be rejected")

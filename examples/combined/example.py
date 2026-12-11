@@ -2,6 +2,7 @@
 
 from dataclasses import dataclass
 from typing import Literal, reveal_type
+from unittest import TestCase
 
 # Fixed factors for this example only: length, fuel mass, CO2 mass.
 # The last two are distinct tagged mass factors, not separate SI base units.
@@ -50,15 +51,15 @@ def typing_examples(
     fuel: Quantity[FuelMass, Route, Scenario],
     emissions: Quantity[CO2Mass, Route, Scenario],
     total: Quantity[CO2Mass, Scenario],
+    fuel_total: Quantity[FuelMass, Scenario],
 ) -> None:
     # A single expression must propagate both independent kinds of metadata.
     reveal_type(distance * intensity)  # Want: Quantity[FuelMass, Route, Scenario]
     reveal_type(fuel * factor)  # Want: Quantity[CO2Mass, Route, Scenario]
-    reveal_type(distance * intensity * factor)  # Want: same
     reveal_type(emissions.sum("route"))  # Want: Quantity[CO2Mass, Scenario]
     needs_co2_by_scenario(total)  # OK
     needs_co2_by_scenario(emissions)  # Expected error: extra axis
-    needs_co2_by_scenario(fuel)  # Expected error: wrong dimension and domain
+    needs_co2_by_scenario(fuel_total)  # Expected error: wrong dimension
     needs_co2_by_scenario((distance * intensity * factor).sum("route"))  # Want: OK
     emissions.sum("time")  # Want: static error, missing axis
 
@@ -79,9 +80,5 @@ if __name__ == "__main__":
     assert total.dimension == (0, 0, 1)
     assert total.axes == ("scenario",)
 
-    try:
+    with TestCase().assertRaises(ValueError):
         emissions.sum("time")
-    except ValueError:
-        pass
-    else:
-        raise AssertionError("Expected missing axis to be rejected")

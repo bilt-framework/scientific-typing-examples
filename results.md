@@ -1,0 +1,22 @@
+# Pyrefly results
+
+Baseline: [CI run for all six examples](https://github.com/bilt-framework/scientific-typing-examples/actions/runs/48784356904), Python 3.13, Pyrefly 1.5.3, shape extensions 1.4.0. All six runtime scripts passed. The checker intentionally reports errors, so the green CI status doesn't mean the examples type-check.
+
+| Example | Works today | What we'd like to express |
+| --- | --- | --- |
+| [Named axes](examples/named_axes) | Reject wrong explicitly declared axes. Preserve an explicitly typed axis name through construction. | Infer literal axis names and extents; compare logical domains independently of order; check minimum domains and shared extents; compute named union and reduction. |
+| [Physical dimensions](examples/physical_dimensions) | Ordinary generics reject incompatible addition and conversion. The Pyrefly-specific signed integer stub passes all six `assert_type` checks (including velocity, area and energy) and rejects all three intentionally invalid expressions. | The integer algebra itself appears sufficient for fixed SI exponents. Explore ergonomic integration with runtime dimension objects and existing `Annotated` declarations. |
+| [Scalar/tensor](examples/scalar_tensor) | Concrete scalar construction preserves the magnitude type; binary overloads infer scalar or tensor results. | Express generic pointwise lifting over arbitrary input domains and preserve output representation without enumerating overloads. |
+| [Numeric types](examples/numeric_types) | Reject float indices and exponents; normalisation returns float. | Express exact numeric representations where needed: `float` accepts int, `int` accepts bool, and representation-specific overloads can give misleading results. |
+| [Tagged dimensions](examples/tagged_dimensions) | Generic types distinguish known tags and reject incompatible addition/conversion. | Compute an arbitrary mapping of tagged factors to signed exponents, including cancellation and metadata stripping. |
+| [Combined](examples/combined) | Reject known mismatched quantity types; reduction preserves the declared dimension. | Infer dimensions and named domains together; a valid computed result currently loses too much information to satisfy its declared type. |
+
+These results distinguish limitations of ordinary Python typing or our broad toy signatures from features missing in Pyrefly. In particular the physical-dimension stub is a working Pyrefly-specific experiment, not a feature request for integer arithmetic.
+
+## Questions for Pyrefly
+
+- Could the existing transformation DSL operate on named axis records, with union, removal, membership and shared-extent checks?
+- Could a similar mechanism compute sparse mappings of tagged factors to exponents?
+- Can a library author combine these operations with shape-independent or pointwise lifting, without a proliferation of overloads?
+
+Exact numeric representations are a separate Python typing question. We don't need to resolve that to make progress on named axes.

@@ -13,6 +13,12 @@ Some small examples of things we'd like to be able to express with Python's type
 
 Each folder is self-contained and has a small runtime example and typing examples. We deliberately include some expressions that should be rejected by a type checker, and some that we'd like to be inferred more precisely.
 
+## What works already?
+
+Pyrefly 1.5.3 can already do signed integer arithmetic for physical dimensions, including products, division and integer powers. The remaining gaps are mostly named-domain operations, tagged-factor arithmetic and expressing how these compose.
+
+See [results.md](results.md) for the observed behaviour and the cases we'd like to support.
+
 ## Running the examples
 
 Python 3.12+; no runtime dependencies. From the repo root:
