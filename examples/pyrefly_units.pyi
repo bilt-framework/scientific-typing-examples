@@ -1,0 +1,29 @@
+# Experiment: use signed IntVar parameters for physical dimensions, not shapes.
+from shape_extensions import Int, IntVar
+
+class Unit[M: IntVar, L: IntVar, T: IntVar]:
+    def __rmul__(self, value: float) -> Quantity[M, L, T]: ...
+    def __truediv__[A: IntVar, B: IntVar, C: IntVar](
+        self, other: Unit[A, B, C]
+    ) -> Unit[M - A, L - B, T - C]: ...
+    def __pow__[P: IntVar](self, exponent: Int[P]) -> Unit[M * P, L * P, T * P]: ...
+
+class Quantity[M: IntVar, L: IntVar, T: IntVar]:
+    @property
+    def value(self) -> float: ...
+    def convert_to(self, unit: Unit[M, L, T]) -> Quantity[M, L, T]: ...
+    def __add__(self, other: Quantity[M, L, T]) -> Quantity[M, L, T]: ...
+    def __mul__[A: IntVar, B: IntVar, C: IntVar](
+        self, other: Quantity[A, B, C]
+    ) -> Quantity[M + A, L + B, T + C]: ...
+    def __truediv__[A: IntVar, B: IntVar, C: IntVar](
+        self, other: Quantity[A, B, C]
+    ) -> Quantity[M - A, L - B, T - C]: ...
+    def __pow__[P: IntVar](
+        self, exponent: Int[P]
+    ) -> Quantity[M * P, L * P, T * P]: ...
+
+kilogram: Unit[1, 0, 0]
+meter: Unit[0, 1, 0]
+kilometer: Unit[0, 1, 0]
+second: Unit[0, 0, 1]
