@@ -4,7 +4,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, assert_type
 
 if TYPE_CHECKING:
-    from pyrefly_units import Quantity, kilogram, kilometer, meter, second
+    from .pyrefly_units import Quantity, kilogram, kilometer, meter, second
 
     distance = 5.0 * kilometer
     duration = 100.0 * second
