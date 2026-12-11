@@ -7,6 +7,7 @@ Some small examples of things we'd like to be able to express with Python's type
 - [Named axes](examples/named_axes): domain requirements, broadcasting and reductions.
 - [Physical dimensions](examples/physical_dimensions): unit compatibility and dimensional arithmetic.
 - [Scalar/tensor polymorphism](examples/scalar_tensor): pointwise lifting and preserving scalar inference.
+- [Numeric types](examples/numeric_types): integer/float assignability and exact representations.
 
 Each folder is self-contained and has a small runtime example and typing examples. We deliberately include some expressions that should be rejected by a type checker, and some that we'd like to be inferred more precisely.
 
