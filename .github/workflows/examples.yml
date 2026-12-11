@@ -1,0 +1,28 @@
+name: Examples
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  examples:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Runtime assertions
+        run: python examples/named_axes.py
+      - name: Install Pyrefly
+        run: python -m pip install pyrefly==1.5.3
+      - name: Pyrefly diagnostics (expected errors)
+        # These examples deliberately include invalid typing cases.
+        continue-on-error: true
+        run: |
+          pyrefly --version
+          pyrefly check examples/named_axes.py
