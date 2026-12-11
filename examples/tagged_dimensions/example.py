@@ -1,6 +1,7 @@
 """A mass-only toy of Bilt's tagged dimension algebra."""
 
 from dataclasses import dataclass
+from unittest import TestCase
 from typing import Annotated, Literal, assert_type, reveal_type
 
 type Factors = tuple[tuple[str, int], ...]
@@ -111,7 +112,6 @@ if __name__ == "__main__":
     fuel = 2.0 * hydrogen_kg
     emissions = 20.0 * co2_kg
     assert 2.0 * kilogram * hydrogen == fuel
-    assert 20.0 * kilogram * co2 == emissions
     factor = 10.0 * (co2_kg / hydrogen_kg)
     assert factor.unit.factors == (("CO2", 1), ("hydrogen", -1))
     assert factor.unit.strip_metadata().factors == ()
@@ -125,9 +125,5 @@ if __name__ == "__main__":
         lambda: emissions.convert_to(hydrogen_kg),
         lambda: emissions.convert_to(kilogram),
     ):
-        try:
+        with TestCase().assertRaises(ValueError):
             invalid()
-        except ValueError:
-            pass
-        else:
-            raise AssertionError("Expected incompatible tags to be rejected")

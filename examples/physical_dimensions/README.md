@@ -14,4 +14,4 @@ python examples/physical_dimensions/example.py
 pyrefly check examples/physical_dimensions/example.py examples/physical_dimensions/pyrefly_example.py
 ```
 
-The Pyrefly stub is a static-only experiment, not a runtime unit library.
+The handwritten Pyrefly stub is a static-only experiment, not a runtime unit library or a proposed generated-stub integration. We'd like the checker to interpret existing declarations such as `Annotated[Quantity, LENGTH / TIME]` directly, using a library-defined mechanism.

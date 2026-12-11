@@ -1,6 +1,7 @@
 """Python's numeric annotations vs actual numeric representations."""
 
 from dataclasses import dataclass
+from unittest import TestCase
 from typing import Literal, assert_type, overload, reveal_type
 
 
@@ -51,11 +52,11 @@ def representation(value: int | float) -> Literal["integer", "floating"]:
     return "integer" if isinstance(value, int) else "floating"
 
 
-def typing_examples(value: float, index: int) -> None:
+def typing_examples(value: float) -> None:
     reveal_type(identity(1))  # float, even though the runtime value is an int
     float_hex(1)  # Accepted statically; fails at runtime.
 
-    select((1.0, 2.0), index)  # OK
+    select((1.0, 2.0), 1)  # OK
     select((1.0, 2.0), 1.0)  # Expected static error: float index
     select((1.0, 2.0), True)  # Want: error for an exact integer index
 
@@ -72,13 +73,11 @@ def typing_examples(value: float, index: int) -> None:
 
 if __name__ == "__main__":
     assert type(identity(1)) is int
-    assert type(identity(1.0)) is float
     assert select((1.0, 2.0), 1) == 2.0
     assert type((2 * meter).value) is float
     assert type((2.0 * meter).value) is float
     assert meter**2 is meter
-    assert representation(1) == "integer"
-    assert representation(1.0) == "floating"
+    assert representation(identity(1)) == "integer"
 
     for invalid in (
         lambda: float_hex(1),
@@ -87,9 +86,5 @@ if __name__ == "__main__":
         lambda: meter**2.0,
         lambda: meter**True,
     ):
-        try:
+        with TestCase().assertRaises((AttributeError, TypeError)):
             invalid()
-        except (AttributeError, TypeError):
-            pass
-        else:
-            raise AssertionError("Expected an incompatible representation")

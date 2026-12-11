@@ -96,14 +96,14 @@ class Pointwise:
     def __call__(self, a: Number, b: Number) -> Number: ...
 
     def __call__(self, a: Number, b: Number) -> Number:
-        if isinstance(a, Tensor) and isinstance(b, Tensor):
-            if a.axis != b.axis or len(a.values) != len(b.values):
-                raise ValueError("This toy only supports matching axes")
-            return Tensor(
-                tuple(self.function(x, y) for x, y in zip(a.values, b.values)),
-                a.axis,
-            )
         if isinstance(a, Tensor):
+            if isinstance(b, Tensor):
+                if a.axis != b.axis or len(a.values) != len(b.values):
+                    raise ValueError("This toy only supports matching axes")
+                return Tensor(
+                    tuple(self.function(x, y) for x, y in zip(a.values, b.values)),
+                    a.axis,
+                )
             return Tensor(tuple(self.function(x, b) for x in a.values), a.axis)
         if isinstance(b, Tensor):
             return Tensor(tuple(self.function(a, y) for y in b.values), b.axis)
@@ -124,7 +124,6 @@ def typing_examples(t: Tensor, q: Quantity, qt: QuantityTensor) -> None:
     assert_type(q.convert_to(second).value, Number)
 
     reveal_type(energy_broad(2.0, 3.0))  # Want: float
-    reveal_type(energy_broad(2.0, t))  # Want: Tensor
     # Fixed-arity overloads can recover these cases.
     assert_type(energy(2.0, 3.0), float)
     assert_type(energy(2.0, t), Tensor)
