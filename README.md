@@ -4,13 +4,20 @@ Some small examples of things we'd like to be able to express with Python's type
 
 ## Named axes
 
-See [examples/named_axes.py](examples/named_axes.py). We're interested in typing the logical domain of an array independently of the order of its axes. In particular, can we infer the union of two domains when broadcasting, and remove an axis when reducing?
+See [examples/named_axes.py](examples/named_axes.py). A few things we'd like to type:
 
-The example just models axis names, not the underlying numerical array. It uses Python 3.12+ and has no dependencies.
+- axis objects constructed from names, with extents bound separately
+- broadcasting by name, including checking that shared axes have compatible extents
+- exact logical domains (irrespective of axis order) vs minimum domains (additional axes allowed)
+- reductions that remove an axis and reject missing axes
+
+This follows the ideas in [Bilt's tensor guide](https://github.com/bilt-framework/bilt/blob/main/docs/guide/dimensions-domains-and-tensors.md). The toy only models axis metadata, not numerical data or symbolic equations. Its result order is left-to-right; in Bilt this is determined by the evaluation's axis binding order.
+
+Requires Python 3.12+ and no runtime dependencies.
 
 ```sh
 python examples/named_axes.py
 pyrefly check examples/named_axes.py
 ```
 
-The typing examples deliberately include calls that should be rejected today, calls we'd like to be accepted, and `reveal_type` calls where we'd like more precise inference. A clean type-check is not the goal. The comments describe the desired behaviour, not measured results for a particular checker version.
+A clean type-check is not the goal. The comments describe what we'd like the checker to infer or reject. In particular, `Annotated` is used here as a placeholder for expressing minimum domains; ordinary type checkers don't enforce this metadata.
