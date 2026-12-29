@@ -62,15 +62,15 @@ type AnnotatedTime = Annotated[Quantity[Dimension], TIME]
 
 
 def annotated_example(distance: AnnotatedLength, duration: AnnotatedTime) -> None:
-    distance + duration  # Want: error. Annotated metadata is ignored by normal typing.
+    distance + duration  # Want: error. Annotated metadata is ignored by normal typing.  # check: missed
 
 
 def typing_examples(distance: Quantity[Length], duration: Quantity[Time]) -> None:
     assert_type(distance.convert_to(meter), Quantity[Length])
-    distance + duration  # Expected error: incompatible generic dimensions.
-    distance.convert_to(second)  # Expected error: incompatible generic dimensions.
-    reveal_type(distance / duration)  # Want: Quantity[Speed]
-    reveal_type(distance**2)  # Want: Quantity[tuple[Literal[0], Literal[2], Literal[0]]]
+    distance + duration  # Expected error: incompatible generic dimensions.  # check: unsupported-operation
+    distance.convert_to(second)  # Expected error: incompatible generic dimensions.  # check: bad-argument-type
+    reveal_type(distance / duration)  # Want: Quantity[Speed]  # check: revealed type: Quantity[tuple[int, int, int]]
+    reveal_type(distance**2)  # Want: Quantity[tuple[Literal[0], Literal[2], Literal[0]]]  # check: revealed type: Quantity[tuple[int, int, int]]
 
 
 if __name__ == '__main__':
@@ -82,8 +82,8 @@ if __name__ == '__main__':
     assert isclose(speed.convert_to(meter / second).value, 50.0)
     assert (distance**2).unit.dimension == (0, 2, 0)
     for invalid in (
-        lambda: distance + 1.0 * second,
-        lambda: distance.convert_to(second),
+        lambda: distance + 1.0 * second,  # check: unsupported-operation
+        lambda: distance.convert_to(second),  # check: bad-argument-type
     ):
         with TestCase().assertRaises(ValueError):
             invalid()

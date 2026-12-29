@@ -1,6 +1,6 @@
 # Pyrefly results
 
-Baseline: [CI run for all six examples](https://github.com/bilt-framework/scientific-typing-examples/actions/runs/48784356904), Python 3.13, Pyrefly 1.5.3, shape extensions 1.4.0. All six runtime scripts passed. The checker intentionally reports errors, so the green CI status doesn't mean the examples type-check.
+Historical baseline: [CI run for all six examples](https://github.com/bilt-framework/scientific-typing-examples/actions/runs/48784356904), Python 3.13, Pyrefly 1.5.3, shape extensions 1.4.0. All six runtime scripts passed. The checker intentionally reports errors, so the green CI status doesn't mean the examples type-check.
 
 | Example | Works today | What we'd like to express |
 | --- | --- | --- |
@@ -13,11 +13,17 @@ Baseline: [CI run for all six examples](https://github.com/bilt-framework/scient
 
 These results distinguish limitations of ordinary Python typing or our broad toy signatures from features missing in Pyrefly. In particular the physical-dimension stub is a working Pyrefly-specific experiment, not a feature request for integer arithmetic.
 
+## Current checks
+
+With Pyrefly and pyrefly-shape-extensions both at 1.5.3, the six original examples reproduce the pinned 1.4.0 extension results. Diagnostics include repeated invalid expressions in runtime tests. The comparison uses locations, diagnostic names and inferred types, so a matching total alone cannot pass CI.
+
 ## Bilt integration
 
 We'd like to keep the existing declarations, e.g. `type Speed = Annotated[Quantity, LENGTH / TIME]`. The handwritten stubs demonstrate the underlying type arithmetic, not the proposed library API.
 
-A follow-up [experiment in Bilt](https://github.com/bilt-framework/bilt/pull/644) confirmed the arithmetic with all eight base exponents using a generated static projection ([CI](https://github.com/bilt-framework/bilt/actions/runs/48786870021)). It passed the valid model and rejected assigning momentum to energy, adding length and time, and converting length to time. Bare equality between energy and momentum was not diagnosed. The PR was closed without merging: generated stubs aren't the direction we want to take.
+A follow-up [experiment in Bilt](https://github.com/bilt-framework/bilt/pull/644) confirmed the arithmetic with all eight base exponents using a generated static projection ([CI](https://github.com/bilt-framework/bilt/actions/runs/48786870021)). It passed the valid model and rejected assigning momentum to energy, adding length and time, and converting length to time. Bare equality between energy and momentum was not diagnosed. The PR closed without merging.
+
+[Bilt 0.6.0rc1](https://github.com/bilt-framework/bilt/tree/0.6.0rc1/experiments/static_dimensions) includes a separate opt-in experiment and [CI workflow](https://github.com/bilt-framework/bilt/blob/0.6.0rc1/.github/workflows/static-dimensions.yml). It projects runtime aliases to stubs and checks a decorated equation. Its scope excludes tagged and absolute quantities and tensor domains. The public Bilt API still uses runtime metadata.
 
 We'd prefer an opt-in mechanism for library authors to interpret runtime metadata in the checker and propagate it through operations, including dimensional compatibility in equality where appropriate. Bilt's own compiler remains authoritative for runtime validation and conservation.
 
