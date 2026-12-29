@@ -2,7 +2,17 @@
 
 Small executable problems in scientific Python typing. These are motivated by work on [Bilt](https://github.com/bilt-framework/bilt) and [this discussion on Pyrefly](https://github.com/pyrefly-org/pyrefly/discussions/5524), but aren't specific to Bilt.
 
-## Start with [aviation emissions](examples/combined)
+## Named axes and Pyrefly
+
+Can a function accept either axis order and still preserve positional shape information when extracting the underlying array? The [design note](named-axis-design.md) compares two representations and proposes compact ways to display the result.
+
+1. Begin with [named axes](examples/named_axes) for domain requirements and reductions.
+2. Follow [axis layout](examples/axis_layout) through transposition and positional array extraction.
+3. Explore [scalar and tensor inputs](examples/scalar_tensor) and how these operations compose in the aviation example below.
+
+Related examples in [#9](https://github.com/bilt-framework/scientific-typing-examples/pull/9) and [#10](https://github.com/bilt-framework/scientific-typing-examples/pull/10) cover coordinate alignment and mesh connectivity.
+
+## Worked example — [aviation emissions](examples/combined)
 
 ```python
 total = (distance * intensity * factor).sum("route")

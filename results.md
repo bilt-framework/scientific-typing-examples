@@ -12,6 +12,7 @@ Historical baseline: [CI run for all six examples](https://github.com/bilt-frame
 | [Connectivity](examples/connectivity) | Preserve units while changing axes and reject reversed map use. | Check that all source labels are covered and references resolve in the destination. |
 | [Numeric types](examples/numeric_types) | Reject float indices and exponents; normalisation returns float. | Express exact numeric representations where needed: `float` accepts int, `int` accepts bool, and representation-specific overloads can give misleading results. |
 | [Tagged dimensions](examples/tagged_dimensions) | Generic types distinguish known tags and reject incompatible addition/conversion. | Compute an arbitrary mapping of tagged factors to signed exponents, including cancellation and metadata stripping. |
+| [Axis layout](examples/axis_layout) | Fixed-rank signatures preserve symbolic extents through transpose and array extraction. | Accept either order for a logical domain, retain positional order for arrays and compute precise shapes for named operations. |
 | [Combined](examples/combined) | Reject known mismatched quantity types; reduction preserves the declared dimension. | Infer dimensions and named domains together; a valid computed result currently loses too much information to satisfy its declared type. |
 
 These results distinguish limitations of ordinary Python typing or our broad toy signatures from features missing in Pyrefly. In particular the physical-dimension stub is a working Pyrefly-specific experiment, not a feature request for integer arithmetic.
