@@ -66,8 +66,8 @@ second = Unit(1.0)
 def calendar_year_broad(start_modeling_time: float) -> int:
     # Reduced from the CYOF migration regression (Bilt PR #556).
     seconds_per_year = (1.0 * broad_year).convert_to(second).value
-    reveal_type(seconds_per_year)  # float | Tensor, despite known scalar input
-    return int(2020 + start_modeling_time / seconds_per_year)  # Static error
+    reveal_type(seconds_per_year)  # float | Tensor, despite known scalar input  # check: revealed type: Tensor | float
+    return int(2020 + start_modeling_time / seconds_per_year)  # Static error  # check: false-positive unsupported-operation
 
 
 def calendar_year(start_modeling_time: float) -> int:
@@ -123,7 +123,7 @@ def typing_examples(t: Tensor, q: Quantity, qt: QuantityTensor) -> None:
     assert_type(qt.convert_to(second).value, Tensor)
     assert_type(q.convert_to(second).value, Number)
 
-    reveal_type(energy_broad(2.0, 3.0))  # Want: float
+    reveal_type(energy_broad(2.0, 3.0))  # Want: float  # check: revealed type: Tensor | float
     # Fixed-arity overloads can recover these cases.
     assert_type(energy(2.0, 3.0), float)
     assert_type(energy(2.0, t), Tensor)

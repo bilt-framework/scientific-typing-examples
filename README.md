@@ -1,15 +1,25 @@
 # Scientific typing examples
 
-Some small examples of things we'd like to be able to express with Python's type system when writing scientific software. These are motivated by work on [Bilt](https://github.com/bilt-framework/bilt) and [this discussion on Pyrefly](https://github.com/pyrefly-org/pyrefly/discussions/5524), but aren't specific to Bilt.
+Small executable problems in scientific Python typing. These are motivated by work on [Bilt](https://github.com/bilt-framework/bilt) and [this discussion on Pyrefly](https://github.com/pyrefly-org/pyrefly/discussions/5524), but aren't specific to Bilt.
+
+## Start with [aviation emissions](examples/combined)
+
+```python
+total = (distance * intensity * factor).sum("route")
+```
+
+Distance varies by route and fuel intensity by scenario. A scalar emissions factor converts fuel mass to CO₂ mass. Can a checker infer CO₂ mass by scenario, and reject a reduction over a missing axis?
 
 ## Examples
 
 - [Named axes](examples/named_axes): domain requirements, broadcasting and reductions.
 - [Physical dimensions](examples/physical_dimensions): unit compatibility and dimensional arithmetic.
 - [Scalar/tensor polymorphism](examples/scalar_tensor): pointwise lifting and preserving scalar inference.
-- [Numeric types](examples/numeric_types): integer/float assignability and exact representations.
 - [Tagged dimensions](examples/tagged_dimensions): distinguish physically equivalent but semantically different quantities.
-- [Combined example](examples/combined): propagate dimensions, tags and named domains together.
+
+Supplementary example
+
+- [Numeric types](examples/numeric_types): integer/float assignability and exact representations.
 
 Each folder is self-contained and has a small runtime example and typing examples. We deliberately include some expressions that should be rejected by a type checker, and some that we'd like to be inferred more precisely.
 
@@ -27,8 +37,8 @@ Python 3.12+; no runtime dependencies. From the repo root:
 
 ```sh
 for example in examples/*/example.py; do python "$example" || exit 1; done
-python -m pip install pyrefly==1.5.3 pyrefly-shape-extensions==1.4.0
-pyrefly check
+python -m pip install pyrefly==1.5.3 pyrefly-shape-extensions==1.5.3
+python check_diagnostics.py
 ```
 
-CI runs the runtime assertions and reports Pyrefly diagnostics. A clean type-check is not the goal.
+Run `pyrefly check` to see the raw diagnostics. CI compares them with inline `# check:` expectations. An unmarked line must pass. A diagnostic name marks a rejection, `false-positive` marks a valid expression rejected today and `missed` records an invalid expression that currently passes. A `revealed type:` expectation records the current inference alongside the desired result. Review any change, including improvements, before updating expectations.
