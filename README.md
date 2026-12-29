@@ -17,6 +17,7 @@ Distance varies by route and fuel intensity by scenario. A scalar emissions fact
 - [Named axes](examples/named_axes): domain requirements, broadcasting and reductions.
 - [Physical dimensions](examples/physical_dimensions): unit compatibility and dimensional arithmetic.
 - [Scalar/tensor polymorphism](examples/scalar_tensor): pointwise lifting and preserving scalar inference.
+- [Elastic rod connectivity](examples/connectivity) gathers displacements and assembles forces.
 - [Tagged dimensions](examples/tagged_dimensions): distinguish physically equivalent but semantically different quantities.
 
 Supplementary example
