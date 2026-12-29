@@ -15,3 +15,7 @@ pyrefly check examples/physical_dimensions/example.py examples/physical_dimensio
 ```
 
 The handwritten Pyrefly stub is a static-only experiment, not a runtime unit library or a proposed generated-stub integration. We'd like the checker to interpret existing declarations such as `Annotated[Quantity, LENGTH / TIME]` directly, using a library-defined mechanism.
+
+## Equation compatibility
+
+The static fixture compares kinetic energy with momentum. The assignment to an explicitly typed energy fails, but `energy == momentum` passes. Equality is a general comparison in Python. In a Bilt equation it declares a physical relationship, so the operands must have compatible dimensions. This is an additional constraint for the equation context.
