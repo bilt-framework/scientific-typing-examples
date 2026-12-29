@@ -54,14 +54,19 @@ def typing_examples(
     fuel_total: Quantity[FuelMass, Scenario],
 ) -> None:
     # A single expression must propagate both independent kinds of metadata.
-    reveal_type(distance * intensity)  # Want: Quantity[FuelMass, Route, Scenario]  # check: revealed type: Quantity[tuple[int, int, int], *tuple[object, ...]]
-    reveal_type(fuel * factor)  # Want: Quantity[CO2Mass, Route, Scenario]  # check: revealed type: Quantity[tuple[int, int, int], *tuple[object, ...]]
-    reveal_type(emissions.sum("route"))  # Want: Quantity[CO2Mass, Scenario]  # check: revealed type: Quantity[tuple[Literal[0], Literal[0], Literal[1]], *tuple[object, ...]]
+    # Want: Quantity[FuelMass, Route, Scenario]
+    reveal_type(distance * intensity)  # check: revealed type: Quantity[tuple[int, int, int], *tuple[object, ...]]
+    # Want: Quantity[CO2Mass, Route, Scenario]
+    reveal_type(fuel * factor)  # check: revealed type: Quantity[tuple[int, int, int], *tuple[object, ...]]
+    # Want: Quantity[CO2Mass, Scenario]
+    reveal_type(emissions.sum("route"))  # check: revealed type: Quantity[tuple[Literal[0], Literal[0], Literal[1]], *tuple[object, ...]]
     needs_co2_by_scenario(total)  # OK
-    needs_co2_by_scenario(emissions)  # Expected error: extra axis  # check: bad-argument-type
-    needs_co2_by_scenario(fuel_total)  # Expected error: wrong dimension  # check: bad-argument-type
-    needs_co2_by_scenario((distance * intensity * factor).sum("route"))  # Want: OK  # check: false-positive bad-argument-type
-    emissions.sum("time")  # Want: static error, missing axis  # check: missed
+    needs_co2_by_scenario(emissions)  # check: bad-argument-type
+    needs_co2_by_scenario(fuel_total)  # check: bad-argument-type
+    # Want: OK
+    needs_co2_by_scenario((distance * intensity * factor).sum("route"))  # check: false-positive bad-argument-type
+    # Want: static error, missing axis
+    emissions.sum("time")  # check: missed
 
 
 if __name__ == "__main__":

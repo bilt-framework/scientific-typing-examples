@@ -11,11 +11,15 @@ permissions:
 jobs:
   examples:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.12', '3.13']
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
-          python-version: '3.13'
+          python-version: ${{ matrix.python }}
       - name: Runtime assertions
         run: |
           for example in examples/*/example.py; do
@@ -24,5 +28,7 @@ jobs:
           done
       - name: Install Pyrefly
         run: python -m pip install pyrefly==1.5.3 pyrefly-shape-extensions==1.5.3
-      - name: Pyrefly diagnostics (expected errors)
-        run: python check_diagnostics.py
+      - name: Check Pyrefly diagnostics
+        shell: bash
+        run: |
+          python check_diagnostics.py | tee -a "$GITHUB_STEP_SUMMARY"

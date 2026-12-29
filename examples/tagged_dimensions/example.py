@@ -92,20 +92,24 @@ type AnnotatedHydrogen = Annotated[Quantity[Factors], hydrogen_kg.factors]
 
 
 def annotated_example(a: AnnotatedCO2, b: AnnotatedHydrogen) -> None:
-    a + b  # Want: error; ordinary Annotated metadata is ignored.  # check: missed
+    # Want: error; ordinary Annotated metadata is ignored.
+    a + b  # check: missed
 
 
 def typing_examples(a: Quantity[CO2Mass], b: Quantity[HydrogenMass]) -> None:
     assert_type(2.0 * co2_kg, Quantity[CO2Mass])
-    a + b  # Expected error: different tagged dimensions.  # check: unsupported-operation
-    a.convert_to(hydrogen_kg)  # Expected error: different tagged dimensions.  # check: bad-argument-type
-    reveal_type(2.0 * kilogram * co2)  # Want: Quantity[CO2Mass]  # check: revealed type: Quantity[tuple[tuple[str, int], ...]]
+    a + b  # check: unsupported-operation
+    a.convert_to(hydrogen_kg)  # check: bad-argument-type
+    # Want: Quantity[CO2Mass]
+    reveal_type(2.0 * kilogram * co2)  # check: revealed type: Quantity[tuple[tuple[str, int], ...]]
 
     factor = 10.0 * (co2_kg / hydrogen_kg)
     # Want: a signed map of tagged factors, CO2: +1 and hydrogen: -1.
     reveal_type(factor)  # check: revealed type: Quantity[tuple[tuple[str, int], ...]]
-    reveal_type(b * factor)  # Want: Quantity[CO2Mass]  # check: revealed type: Quantity[tuple[tuple[str, int], ...]]
-    reveal_type(a.strip_metadata())  # Want: Quantity[Mass]  # check: revealed type: Quantity[tuple[tuple[str, int], ...]]
+    # Want: Quantity[CO2Mass]
+    reveal_type(b * factor)  # check: revealed type: Quantity[tuple[tuple[str, int], ...]]
+    # Want: Quantity[Mass]
+    reveal_type(a.strip_metadata())  # check: revealed type: Quantity[tuple[tuple[str, int], ...]]
 
 
 if __name__ == "__main__":

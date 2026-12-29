@@ -40,6 +40,7 @@ if __name__ == "__main__":
     with TestCase().assertRaises(ValueError):
         a + route  # check: unsupported-operation
     with TestCase().assertRaises(ValueError):
-        a + c  # Same label vocabulary, different sets.  # check: missed
+        # Same label vocabulary, different sets.
+        a + c  # check: missed
     with TestCase().assertRaises(ValueError):
         Tensor("location", (("London", 1), ("London", 2)))  # check: missed

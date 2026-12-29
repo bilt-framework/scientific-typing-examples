@@ -100,25 +100,35 @@ def typing_examples(
     s: Tensor[S4],
     t5: Tensor[T5],
 ) -> None:
-    reveal_type(axis("time"))  # Want: Axis[Time]  # check: revealed type: Axis[str]
-    reveal_type(tensor([1., 2., 3.], over=time))  # Want: Tensor[T3]  # check: revealed type: Tensor[BoundAxis[Literal['time'], int]]
+    # Want: Axis[Time]
+    reveal_type(axis("time"))  # check: revealed type: Axis[str]
+    # Want: Tensor[T3]
+    reveal_type(tensor([1., 2., 3.], over=time))  # check: revealed type: Tensor[BoundAxis[Literal['time'], int]]
 
     needs_exact_time(t)  # OK
-    needs_exact_time(x)  # Expected error: wrong axis  # check: bad-argument-type
+    needs_exact_time(x)  # check: bad-argument-type
     needs_time_location(tx)  # OK
-    needs_time_location(xt)  # Want: OK for logical domains  # check: false-positive bad-argument-type
+    # Want: OK for logical domains
+    needs_time_location(xt)  # check: false-positive bad-argument-type
 
     needs_time(tx)  # OK: extra axes are allowed
     needs_time(xt)  # OK: order doesn't matter
-    needs_time(x)  # Want: static error, missing time  # check: missed
+    # Want: static error, missing time
+    needs_time(x)  # check: missed
 
-    reveal_type(t * x)  # Want: Tensor[T3, L2]  # check: revealed type: Tensor[*tuple[object, ...]]
-    reveal_type(tx * t)  # Want: Tensor[T3, L2], no duplicate time axis  # check: revealed type: Tensor[*tuple[object, ...]]
-    reveal_type(tx * s)  # Want: Tensor[T3, L2, S4]  # check: revealed type: Tensor[*tuple[object, ...]]
-    t * t5  # Want: static error, conflicting extents for time  # check: missed
+    # Want: Tensor[T3, L2]
+    reveal_type(t * x)  # check: revealed type: Tensor[*tuple[object, ...]]
+    # Want: Tensor[T3, L2], no duplicate time axis
+    reveal_type(tx * t)  # check: revealed type: Tensor[*tuple[object, ...]]
+    # Want: Tensor[T3, L2, S4]
+    reveal_type(tx * s)  # check: revealed type: Tensor[*tuple[object, ...]]
+    # Want: static error, conflicting extents for time
+    t * t5  # check: missed
 
-    reveal_type(tx.mean(time))  # Want: Tensor[L2]  # check: revealed type: Tensor[*tuple[object, ...]]
-    tx.mean(scenario)  # Want: static error, missing scenario  # check: missed
+    # Want: Tensor[L2]
+    reveal_type(tx.mean(time))  # check: revealed type: Tensor[*tuple[object, ...]]
+    # Want: static error, missing scenario
+    tx.mean(scenario)  # check: missed
 
 
 if __name__ == "__main__":
