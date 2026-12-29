@@ -53,18 +53,22 @@ def representation(value: int | float) -> Literal["integer", "floating"]:
 
 
 def typing_examples(value: float) -> None:
-    reveal_type(identity(1))  # float, even though the runtime value is an int  # check: revealed type: float
-    float_hex(1)  # Accepted statically; fails at runtime.  # check: missed
+    # float, even though the runtime value is an int
+    reveal_type(identity(1))  # check: revealed type: float
+    # Accepted statically; fails at runtime.
+    float_hex(1)  # check: missed
 
     select((1.0, 2.0), 1)  # OK
-    select((1.0, 2.0), 1.0)  # Expected static error: float index  # check: bad-argument-type
-    select((1.0, 2.0), True)  # Want: error for an exact integer index  # check: missed
+    select((1.0, 2.0), 1.0)  # check: bad-argument-type
+    # Want: error for an exact integer index
+    select((1.0, 2.0), True)  # check: missed
 
     assert_type((2 * meter).value, float)
     assert_type((2.0 * meter).value, float)
     meter**2  # OK
-    meter**2.0  # Expected static error: float exponent  # check: unsupported-operation
-    meter**True  # Want: error for an exact integer exponent  # check: missed
+    meter**2.0  # check: unsupported-operation
+    # Want: error for an exact integer exponent
+    meter**True  # check: missed
 
     reveal_type(representation(value))  # check: revealed type: Literal['floating']
     # A variable annotated float can contain an int, so the second

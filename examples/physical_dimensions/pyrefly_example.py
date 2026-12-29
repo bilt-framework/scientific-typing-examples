@@ -18,17 +18,16 @@ if TYPE_CHECKING:
     assert_type(speed.convert_to(meter / second), "Quantity[0, 1, -1]")
     assert_type(mass * speed**2, "Quantity[1, 2, -2]")
 
-    distance + duration  # Expected error: length + time.  # check: unsupported-operation
-    distance.convert_to(second)  # Expected error: length to time.  # check: bad-argument-type
+    distance + duration  # check: unsupported-operation
+    distance.convert_to(second)  # check: bad-argument-type
 
     def invalid(distance: Quantity[0, 1, 0], duration: Quantity[0, 0, 1]) -> Quantity[0, 1, 0]:
-        return distance / duration  # Expected error: speed is not length.  # check: bad-return
+        return distance / duration  # check: bad-return
 
     energy = 0.5 * mass * speed**2
     assert_type(energy, "Quantity[1, 2, -2]")
     momentum = mass * speed
     energy == 0.5 * mass * speed**2
-    assert_type(energy, "Quantity[1, 2, -2]")
-    energy == momentum  # Incompatible equation.  # check: missed
-    assert_type(energy, "Quantity[1, 2, -2]")
+    # Incompatible equation.
+    energy == momentum  # check: missed
     wrong_energy: Quantity[1, 2, -2] = momentum  # check: bad-assignment

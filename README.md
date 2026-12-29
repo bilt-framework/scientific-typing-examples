@@ -1,48 +1,35 @@
 # Scientific typing examples
 
-Small executable problems in scientific Python typing. These are motivated by work on [Bilt](https://github.com/bilt-framework/bilt) and [this discussion on Pyrefly](https://github.com/pyrefly-org/pyrefly/discussions/5524), but aren't specific to Bilt.
+Ten small, executable examples of scientific Python typing problems from [Bilt](https://github.com/bilt-framework/bilt). Each runs independently using the Python standard library.
 
-## Named axes and Pyrefly
+## Tensor domains and layout
 
-Can a function accept either axis order and still preserve positional shape information when extracting the underlying array? The [design note](named-axis-design.md) compares two representations and proposes compact ways to display the result.
+Can a function accept either axis order and still preserve positional shape information when extracting the underlying array? The [design note](named-axis-design.md) explores this question from [Pyrefly discussion #5524](https://github.com/pyrefly-org/pyrefly/discussions/5524).
 
-1. Begin with [named axes](examples/named_axes) for domain requirements and reductions.
-2. Follow [axis layout](examples/axis_layout) through transposition and positional array extraction.
-3. Explore [scalar and tensor inputs](examples/scalar_tensor) and how these operations compose in the aviation example below.
+1. [Named axes](examples/named_axes) — broadcast by name and reduce over a required axis.
+2. [Axis layout](examples/axis_layout) — track shape and strides through a transpose.
+3. [Coordinate axes](examples/coordinate_axes) — align permuted labels and reject incompatible sets.
+4. [Elastic rod connectivity](examples/connectivity) — gather nodal displacements and assemble forces.
+5. [Scalar and tensor inputs](examples/scalar_tensor) — preserve scalar inference when lifting pointwise functions.
 
-Related examples in [#9](https://github.com/bilt-framework/scientific-typing-examples/pull/9) and [#10](https://github.com/bilt-framework/scientific-typing-examples/pull/10) cover coordinate alignment and mesh connectivity.
+## Scientific quantities and numerical representations
 
-## Worked example — [aviation emissions](examples/combined)
+- [Physical dimensions](examples/physical_dimensions) — check unit conversions, arithmetic and equation compatibility.
+- [Tagged dimensions](examples/tagged_dimensions) — distinguish fuel mass from CO₂ mass.
+- [Absolute quantities](examples/absolute_quantities) — distinguish temperature readings from differences.
+- [Numeric types](examples/numeric_types) — explore when a numeric annotation guarantees a concrete representation.
+
+## Composition
+
+The [aviation emissions example](examples/combined) combines named broadcasting, tagged quantities and reduction.
 
 ```python
 total = (distance * intensity * factor).sum("route")
 ```
 
-Distance varies by route and fuel intensity by scenario. A scalar emissions factor converts fuel mass to CO₂ mass. Can a checker infer CO₂ mass by scenario, and reject a reduction over a missing axis?
+Distance varies by route and fuel intensity by scenario. The scalar factor converts fuel mass to CO₂ mass. Can a checker infer CO₂ mass by scenario and reject a reduction over a missing axis?
 
-## Examples
-
-- [Absolute quantities](examples/absolute_quantities) explores temperature readings and differences.
-- [Coordinate axes](examples/coordinate_axes) aligns labelled data and checks membership.
-- [Named axes](examples/named_axes): domain requirements, broadcasting and reductions.
-- [Physical dimensions](examples/physical_dimensions): unit compatibility and dimensional arithmetic.
-- [Scalar/tensor polymorphism](examples/scalar_tensor): pointwise lifting and preserving scalar inference.
-- [Elastic rod connectivity](examples/connectivity) gathers displacements and assembles forces.
-- [Tagged dimensions](examples/tagged_dimensions): distinguish physically equivalent but semantically different quantities.
-
-Supplementary example
-
-- [Numeric types](examples/numeric_types): integer/float assignability and exact representations.
-
-Each folder is self-contained and has a small runtime example and typing examples. We deliberately include some expressions that should be rejected by a type checker, and some that we'd like to be inferred more precisely.
-
-## What works already?
-
-Pyrefly 1.5.3 can already do signed integer arithmetic for physical dimensions, including products, division and integer powers. The remaining gaps are interpreting existing runtime metadata statically, named-domain operations, tagged-factor arithmetic and expressing how these compose.
-
-For Bilt, we'd like to retain `Annotated[Quantity, LENGTH / TIME]` and runtime dimension/domain objects, without generated types or stubs. The handwritten experimental stubs here are just small tests of the checker.
-
-See [results.md](results.md) for the observed behaviour and the cases we'd like to support.
+See [the results](results.md) for what Pyrefly can infer today, where the example signatures lose information and which operations might benefit from checker support.
 
 ## Running the examples
 

@@ -2,6 +2,14 @@
 
 A contribution to [Pyrefly discussion #5524](https://github.com/pyrefly-org/pyrefly/discussions/5524#discussioncomment-19568334) from the perspective of a scientific library author. The types below are illustrative. The [executable example](examples/axis_layout) uses ordinary Python generics.
 
+## Proposed design principles
+
+- Keep axis metadata in physical order so positional shape and strides remain available.
+- Derive a logical domain by name when order is irrelevant.
+- Preserve known and symbolic extents when other metadata is missing.
+- Let libraries specify how operations align inputs and transform axes.
+- Show the information relevant to a diagnostic and make the full records available on request.
+
 ## Two questions about the same tensor
 
 A calculation needs time and location. A positional kernel needs 12 rows and 50 columns. Both accept the original tensor. After transposition only the first should accept it.
@@ -40,9 +48,9 @@ Show stride or coordinate details on demand or when they explain a failure. For 
 
 ## What if an extent is unknown?
 
-For a shared location axis this example requires equal sizes. Combining 50 with 51 fails. Combining 50 with a runtime integer requires a check and yields 50 on success. A symbolic size can be carried through a permutation without knowing its value. Two unrelated unknown sizes give no reason to assume equality before checking. The [coordinate example](https://github.com/bilt-framework/scientific-typing-examples/pull/9) shows why even matching sizes may be insufficient.
+For a shared location axis this example requires equal sizes. Combining 50 with 51 fails. Combining 50 with a runtime integer requires a check and yields 50 on success. A symbolic size can be carried through a permutation without knowing its value. Two unrelated unknown sizes give no reason to assume equality before checking. The [coordinate example](examples/coordinate_axes) shows why even matching sizes may be insufficient.
 
-The [rod example](https://github.com/bilt-framework/scientific-typing-examples/pull/10) adds a separate relationship between elements and nodes. Keep connectivity on the mapping value so several maps can connect the same domains.
+The [rod example](examples/connectivity) adds a separate relationship between elements and nodes. Keep connectivity on the mapping value so several maps can connect the same domains.
 
 ## Questions for Pyrefly
 
