@@ -12,6 +12,8 @@ Distance varies by route and fuel intensity by scenario. A scalar emissions fact
 
 ## Examples
 
+- [Absolute quantities](examples/absolute_quantities) explores temperature readings and differences.
+- [Coordinate axes](examples/coordinate_axes) aligns labelled data and checks membership.
 - [Named axes](examples/named_axes): domain requirements, broadcasting and reductions.
 - [Physical dimensions](examples/physical_dimensions): unit compatibility and dimensional arithmetic.
 - [Scalar/tensor polymorphism](examples/scalar_tensor): pointwise lifting and preserving scalar inference.

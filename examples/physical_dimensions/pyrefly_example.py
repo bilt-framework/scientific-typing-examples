@@ -23,3 +23,12 @@ if TYPE_CHECKING:
 
     def invalid(distance: Quantity[0, 1, 0], duration: Quantity[0, 0, 1]) -> Quantity[0, 1, 0]:
         return distance / duration  # Expected error: speed is not length.  # check: bad-return
+
+    energy = 0.5 * mass * speed**2
+    assert_type(energy, "Quantity[1, 2, -2]")
+    momentum = mass * speed
+    energy == 0.5 * mass * speed**2
+    assert_type(energy, "Quantity[1, 2, -2]")
+    energy == momentum  # Incompatible equation.  # check: missed
+    assert_type(energy, "Quantity[1, 2, -2]")
+    wrong_energy: Quantity[1, 2, -2] = momentum  # check: bad-assignment
